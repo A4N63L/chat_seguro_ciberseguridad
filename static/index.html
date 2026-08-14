@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat Seguro</title>
+  <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="app-shell container py-3 py-md-4">
+    <section class="chat-card mx-auto">
+      <header class="chat-header p-3 p-md-4">
+        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+          <div>
+            <p class="eyebrow mb-1">Cifrado Fernet + HMAC-SHA256</p>
+            <h1 class="h3 mb-1">Chat Seguro</h1>
+            <p class="header-subtitle mb-0">Conversación protegida mediante la CIA API</p>
+          </div>
+          <div class="user-control">
+            <label for="current-user" class="form-label mb-1">Usuario actual</label>
+            <select id="current-user" class="form-select" aria-label="Seleccionar usuario actual">
+              <option value="Usuario A">Usuario A</option>
+              <option value="Usuario B">Usuario B</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <div class="conversation-bar px-3 px-md-4 py-2">
+        <span class="connection-dot" aria-hidden="true"></span>
+        Conversando con <strong id="recipient-name">Usuario B</strong>
+        <span class="ms-auto small text-secondary">Actualización automática</span>
+      </div>
+
+      <div id="error-alert" class="alert alert-danger m-3 mb-0 d-none" role="alert"></div>
+
+      <section id="messages" class="messages-area p-3 p-md-4" aria-live="polite">
+        <div id="empty-state" class="empty-state text-center">
+          <div class="empty-lock" aria-hidden="true">CIA</div>
+          <h2 class="h6">La conversación está vacía</h2>
+          <p class="mb-0">Envía un mensaje cifrado para comenzar.</p>
+        </div>
+      </section>
+
+      <aside class="demo-panel mx-3 mx-md-4 mb-3 p-2 px-3">
+        <strong>DEMOSTRACIÓN DE INTEGRIDAD</strong>
+        <span>Usa el botón de un mensaje para crear una copia alterada con la firma original.</span>
+      </aside>
+
+      <form id="message-form" class="composer p-3 p-md-4">
+        <label for="message-input" class="visually-hidden">Escribe un mensaje</label>
+        <div class="input-group">
+          <input
+            id="message-input"
+            class="form-control form-control-lg"
+            type="text"
+            maxlength="2000"
+            autocomplete="off"
+            placeholder="Escribe un mensaje..."
+            required
+          >
+          <button id="send-button" class="btn btn-primary px-4" type="submit">Enviar</button>
+        </div>
+        <div class="form-text">El texto plano no se almacena en SQLite.</div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

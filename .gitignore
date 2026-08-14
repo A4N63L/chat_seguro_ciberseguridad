@@ -1,0 +1,6 @@
+.venv/
+.keys/
+__pycache__/
+*.py[cod]
+chat.db
+chat.db-*
